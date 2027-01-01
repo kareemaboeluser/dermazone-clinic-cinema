@@ -248,11 +248,15 @@
   gsap.set([S[2], S[3], S[4], S[5], S[6], S[7]], { autoAlpha: 0 });
   gsap.set(S[1], { autoAlpha: 1 });
 
-  /* اللقطة 1 */
+  /* اللقطة 1 — لو المحرك اتأخر عن أول رسم، الواجهة اللي المستخدم شافها بتفضل
+     زي ما هي، والافتتاح بيتشال. الافتتاح بيفضل للتحميل السريع بس. */
   var s1Top = q('.s1-top'), s1Band = q('.s1-band'), l1 = q('.s1-h .l1'), l2 = q('.s1-h .l2');
-  gsap.set(s1Top, { opacity: 0 });
-  gsap.set([l1, l2], { yPercent: 110 });
-  gsap.set(s1Band, { yPercent: 100 });
+  var bootLate = (window.performance && performance.now() > 800);
+  if (!bootLate) {
+    gsap.set(s1Top, { opacity: 0 });
+    gsap.set([l1, l2], { yPercent: 110 });
+    gsap.set(s1Band, { yPercent: 100 });
+  }
 
   /* اللقطة 2 */
   var s2Lines = gsap.utils.toArray('.s2-lines li');
@@ -299,11 +303,13 @@
   ev(1, 'السطر الثاني +80ms', 39.7, 0.56);
   ev(1, 'الباند يصعد لـ32%', 40, 0.70);
   /* الافتتاح بالزمن عند التحميل: عند 0vh الصفحة لازم تكون مفتوحة، لا سوداء */
-  var intro = gsap.timeline({ delay: 0.2 });
-  intro.to(s1Top, { opacity: 1, duration: 0.24, ease: 'none' }, 0)
-    .to(l1, { yPercent: 0, duration: 0.34, ease: 'power2.out' }, 0.48)
-    .to(l2, { yPercent: 0, duration: 0.34, ease: 'power2.out' }, 0.56)
-    .to(s1Band, { yPercent: 0, duration: 0.7, ease: 'power2.out' }, 0.70);
+  if (!bootLate) {
+    var intro = gsap.timeline({ delay: 0.2 });
+    intro.to(s1Top, { opacity: 1, duration: 0.24, ease: 'none' }, 0)
+      .to(l1, { yPercent: 0, duration: 0.34, ease: 'power2.out' }, 0.48)
+      .to(l2, { yPercent: 0, duration: 0.34, ease: 'power2.out' }, 0.56)
+      .to(s1Band, { yPercent: 0, duration: 0.7, ease: 'power2.out' }, 0.70);
+  }
   /* ومع التمرير: يصعد 40px أخرى ويكبر 6% */
   to(40, 60, s1Band, { y: -40, scale: 1.06 });
 

@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0B0A09">
 <meta name="robots" content="noindex">
 <link rel="preload" href="img/s1-band.webp" as="image" fetchpriority="high">
+<script>document.documentElement.style.setProperty("--vh",(window.innerHeight/100)+"px");document.documentElement.classList.add("js-ok");</script>
 <style>
 @font-face {
   font-family: 'Noto Kufi Arabic';
@@ -244,6 +245,9 @@ img{display:block;max-width:100%}
   .js-ok #spacer{display:none}
 }
 
+
+/* أول رسم: الواجهة مقروءة قبل ما المحرك يشتغل، والمحرك بياخدها بعد كده */
+html.js-ok #s1{opacity:1;visibility:visible}
 </style>
 </head>
 <body>
