@@ -251,7 +251,7 @@
   /* اللقطة 1 — لو المحرك اتأخر عن أول رسم، الواجهة اللي المستخدم شافها بتفضل
      زي ما هي، والافتتاح بيتشال. الافتتاح بيفضل للتحميل السريع بس. */
   var s1Top = q('.s1-top'), s1Band = q('.s1-band'), l1 = q('.s1-h .l1'), l2 = q('.s1-h .l2');
-  var bootLate = (window.performance && performance.now() > 800);
+  var bootLate = !!window.__painted || (window.performance && performance.now() > 800);
   if (!bootLate) {
     gsap.set(s1Top, { opacity: 0 });
     gsap.set([l1, l2], { yPercent: 110 });
