@@ -7,10 +7,244 @@
 <meta name="description" content="صفحة تعريفية غير رسمية لعيادة ديرما زون: جلدية وتجميل وليزر في المعادي. المواعيد، الخدمات المنشورة، ورقم واتساب الفرع. المحتوى والصور من الموقع الرسمي للعيادة.">
 <meta name="theme-color" content="#0B0A09">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="fonts/kufi.css">
-<link rel="stylesheet" href="fonts/naskh.css">
-<link rel="stylesheet" href="fonts/plex.css">
-<link rel="stylesheet" href="page.css">
+<link rel="preload" href="img/s1-band.webp" as="image" fetchpriority="high">
+<style>
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/kufi-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/kufi-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/kufi-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/kufi-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/kufi-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/kufi-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/naskh-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/naskh-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/naskh-arabic.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Naskh Arabic';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/naskh-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{font-family:'Plex Arabic';src:url('plex-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url('plex-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Arabic';src:url('plex-600.woff2') format('woff2');font-weight:600;font-display:swap}/* ديرما زون · صفحة الإيقاع — سبع لقطات، 675vh، 9.5 ثانية محسوسة */
+:root{
+  --ink:#0B0A09;
+  --ink-2:#151210;
+  --bone:#EDE6DA;
+  --bone-dim:#9A9184;
+  --card:#E9E0D1;
+  --card-ink:#171310;
+  --card-dim:#6A6053;
+  --clay:#C2603F;
+  --vh:1svh;
+  --pad:clamp(18px,5.4vw,84px);
+  --name-size:clamp(30px,5.2vw,66px);
+  --name-top:26;
+  --font-kufi:'Noto Kufi Arabic',system-ui,sans-serif;
+  --font-naskh:'Noto Naskh Arabic',Georgia,serif;
+  --font-ui:'Plex Arabic',system-ui,-apple-system,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--font-ui);font-weight:400;overflow-x:hidden}
+img{display:block;max-width:100%}
+::selection{background:var(--clay);color:#fff}
+
+/* ---------- الشريط التعريفي ---------- */
+.banner{position:fixed;inset-block-start:0;inset-inline:0;z-index:60;display:flex;justify-content:center;padding-block-start:max(8px,env(safe-area-inset-top));pointer-events:none}
+.banner span{font-size:11.5px;font-weight:500;letter-spacing:.02em;color:var(--bone-dim);background:rgba(11,10,9,.82);border:1px solid rgba(237,230,218,.14);border-radius:999px;padding:5px 14px;backdrop-filter:blur(8px)}
+
+.skip{position:fixed;inset-block-start:0;inset-inline-start:0;z-index:70;transform:translateY(-200%);background:var(--bone);color:var(--ink);padding:10px 16px;font-size:13px;border-radius:0 0 8px 0}
+.skip:focus{transform:none}
+
+/* ---------- الحالة بلا جافاسكربت: صفحة مقروءة مرصوصة ---------- */
+#spacer{block-size:0}
+.shot{position:relative;padding:calc(var(--vh)*10) var(--pad) calc(var(--vh)*12)}
+.shot + .shot{border-block-start:1px solid rgba(237,230,218,.09)}
+.frame{position:relative;max-width:1180px;margin-inline:auto}
+.s1-band,.s4-portrait,.door-img{margin:0}
+.s1-band{margin-block-start:calc(var(--vh)*6)}
+.s1-band img,.s4-portrait img,.door-img img{inline-size:100%;block-size:auto;object-fit:cover;border-radius:2px}
+.s4-portrait{max-inline-size:420px}
+.spine{display:none}
+.s5-shut{display:none}
+
+/* ---------- النصوص ---------- */
+.s1-kicker,.s2-kicker{font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--bone-dim);margin:0 0 18px}
+.s1-h{margin:0;font-family:var(--font-kufi);font-weight:700;font-size:clamp(32px,6.4vw,84px);line-height:1.04;letter-spacing:-.01em}
+.s1-h .ml{display:block;overflow:hidden;padding-block-end:.06em}
+.s1-h .ln{display:block}
+.s1-meta{margin:22px 0 0;font-size:clamp(13px,1.4vw,15px);color:var(--bone-dim);font-weight:500}
+.s1-meta b{color:var(--bone);font-weight:600}
+
+.s2-lines{list-style:none;margin:0;padding:0;max-width:26ch}
+.s2-lines li{font-family:var(--font-naskh);font-size:clamp(20px,2.2vw,26px);line-height:1.55;color:var(--bone);margin-block-end:calc(var(--vh)*2.2)}
+
+.s3-name{margin:0 0 calc(var(--vh)*3);font-family:var(--font-kufi);font-weight:700;font-size:clamp(24px,3.9vw,50px);line-height:1.18;letter-spacing:-.01em}
+.s3-block p{margin:0 0 10px;font-family:var(--font-naskh);font-size:clamp(17px,1.75vw,23px);line-height:1.6;color:#CFC6B8}
+
+.s4-card{color:var(--card-ink)}
+.s4-name{margin:0;font-family:var(--font-kufi);font-weight:700;font-size:var(--name-size);line-height:1.02;letter-spacing:-.01em}
+.s4-facts{margin-block-start:calc(var(--vh)*3)}
+.s4-facts p{margin:0 0 8px;font-size:clamp(15px,1.55vw,19px);line-height:1.55;color:var(--card-ink)}
+.s4-cred{margin:calc(var(--vh)*4) 0 0;font-size:clamp(12.5px,1.2vw,14px);line-height:1.65;color:var(--card-dim)}
+
+.s5-v{display:block;font-family:var(--font-kufi);font-weight:700;font-size:var(--name-size);line-height:1.02;letter-spacing:-.01em}
+.s5-l{display:block;font-size:clamp(13px,1.35vw,16px);color:var(--bone-dim);font-weight:500;margin-block-start:6px}
+.s5-src{margin:calc(var(--vh)*5) 0 0;font-size:12px;color:#6F675C}
+
+.s6-q{margin:0;font-family:var(--font-naskh);font-size:clamp(23px,4vw,52px);line-height:1.45;font-weight:500}
+.s6-attr{margin:calc(var(--vh)*3.4) 0 0;font-size:clamp(12.5px,1.3vw,15px);color:var(--bone-dim);font-weight:500}
+
+.door-title{margin:0;font-family:var(--font-kufi);font-weight:700;font-size:clamp(21px,2.8vw,34px);line-height:1.2}
+.door-hours{margin:14px 0 0;font-size:clamp(14px,1.5vw,17px);line-height:1.6;color:#D8D0C2}
+.door-price{margin:10px 0 0;font-size:clamp(13px,1.4vw,16px);line-height:1.6;color:var(--bone-dim)}
+.door-btn{display:inline-block;margin-block-start:calc(var(--vh)*3.4);border:2px solid var(--bone);color:var(--bone);text-decoration:none;font-weight:600;font-size:clamp(14px,1.5vw,17px);padding:12px 22px;border-radius:2px;letter-spacing:.01em}
+.door-btn:hover,.door-btn:focus-visible{background:var(--bone);color:var(--ink)}
+.door-map{display:inline-block;margin-inline-start:16px;font-size:13.5px;color:var(--bone-dim);text-decoration:none;border-block-end:1px solid rgba(154,145,132,.5);padding-block-end:2px}
+.door-note{margin:calc(var(--vh)*4) 0 0;font-size:11.5px;line-height:1.7;color:#8A8175;max-width:52ch}
+
+/* ================= حالة الحركة: كادر ثابت ================= */
+.js-ok #stage{position:fixed;inset:0;block-size:calc(var(--vh)*100);overflow:hidden}
+.js-ok #spacer{block-size:calc(var(--vh)*775)}
+.js-ok .shot{position:absolute;inset:0;padding:0;border:0;opacity:0;visibility:hidden}
+.js-ok .frame{position:absolute;inset:0;max-width:none;margin:0}
+
+.js-ok .s1-top{position:absolute;inset-inline:var(--pad);inset-block-start:calc(var(--vh)*15)}
+.js-ok .s1-band{position:absolute;inset-inline:0;inset-block-end:0;block-size:32%;overflow:hidden;margin:0}
+.js-ok .s1-band img{inline-size:100%;block-size:100%;object-fit:cover;border-radius:0}
+.js-ok .s1-band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,10,9,.55),rgba(11,10,9,0) 42%)}
+
+.js-ok .s2-kicker{position:absolute;inset-inline:var(--pad);inset-block-start:calc(var(--vh)*16)}
+.js-ok .s2-lines{position:absolute;inset-inline:var(--pad);inset-block-start:calc(var(--vh)*30);max-inline-size:30ch}
+.js-ok .s2-lines li{opacity:.4;margin-block-end:calc(var(--vh)*2.4)}
+
+.js-ok .spine{display:block;position:absolute;inset-block:0;inset-inline-start:calc(var(--pad) - 1px);inline-size:1px;background:linear-gradient(to bottom,var(--clay),rgba(194,96,63,.15));transform-origin:top center}
+.js-ok .s3-body{position:absolute;inset-inline-end:var(--pad);inset-inline-start:calc(var(--pad) + 34px);inset-block-start:calc(var(--vh)*50)}
+.js-ok .s3-block{overflow:hidden}
+
+.js-ok .s4-card{position:absolute;inset:0;background:var(--card)}
+.js-ok .s4-portrait{position:absolute;inset-block-start:calc(var(--vh)*10);inset-block-end:calc(var(--vh)*10);inset-inline-end:var(--pad);margin:0;overflow:hidden;aspect-ratio:4/5;block-size:calc(var(--vh)*80);inline-size:auto;max-inline-size:none}
+.js-ok .s4-portrait img{inline-size:100%;block-size:100%;object-fit:cover;border-radius:0}
+.js-ok .s4-name{position:absolute;inset-inline-start:var(--pad);inset-block-start:calc(var(--vh)*var(--name-top));max-inline-size:70%}
+.js-ok .s4-facts{position:absolute;inset-inline-start:var(--pad);inset-block-start:calc(var(--vh)*48);max-inline-size:30ch;margin:0}
+.js-ok .s4-cred{position:absolute;inset-inline-start:var(--pad);inset-block-end:calc(var(--vh)*11);max-inline-size:40ch;margin:0}
+
+.js-ok .s5-nums{position:absolute;inset-inline-start:var(--pad);inset-block-start:calc(var(--vh)*var(--name-top))}
+.js-ok .s5-row{position:relative;margin-block-end:calc(var(--vh)*3.2);padding-block:2px}
+.js-ok .s5-shut{display:block;position:absolute;inset-block:-6px;inset-inline:calc(var(--pad) * -1);background:var(--ink);transform-origin:left center;z-index:2}
+.js-ok .s5-src{position:absolute;inset-inline-start:var(--pad);inset-block-end:calc(var(--vh)*9);margin:0}
+
+.js-ok .s6-q{position:absolute;inset-inline:var(--pad);inset-block-start:calc(var(--vh)*28);max-inline-size:22ch;margin-inline:auto;text-align:center;inset-inline-start:0;inset-inline-end:0}
+.js-ok .s6-attr{position:absolute;inset-inline:0;inset-block-start:calc(var(--vh)*62);text-align:center;margin:0}
+
+.js-ok .door{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:calc(var(--vh)*9) var(--pad) calc(var(--vh)*6);gap:calc(var(--vh)*3.4)}
+.js-ok .door-img{margin:0;overflow:hidden;aspect-ratio:5/3}
+.js-ok .door-img img{inline-size:100%;block-size:100%;object-fit:cover;border-radius:0}
+.js-ok .door-note{margin:0;position:absolute;inset-inline:var(--pad);inset-block-end:calc(var(--vh)*3.4)}
+
+/* ---------- شاشات أوسع ---------- */
+@media (min-width:820px){
+  .js-ok .s4-portrait{inset-block-start:calc(var(--vh)*11);inset-block-end:auto;block-size:calc(var(--vh)*78)}
+  .js-ok .s4-name{max-inline-size:52%}
+  .js-ok .s4-facts{max-inline-size:32ch}
+  .js-ok .s2-lines{inset-block-start:calc(var(--vh)*28)}
+  .js-ok .door{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;padding:calc(var(--vh)*11) var(--pad) calc(var(--vh)*9)}
+  .js-ok .door-img{aspect-ratio:4/3}
+  .js-ok .s6-q{inset-block-start:calc(var(--vh)*26)}
+  .js-ok .s6-attr{inset-block-start:calc(var(--vh)*64)}
+}
+
+@media (max-width:819px){
+  :root{--name-size:clamp(28px,8.4vw,44px);--name-top:52}
+  .js-ok .s4-portrait{inset-block-start:calc(var(--vh)*9);block-size:calc(var(--vh)*38);inline-size:auto;max-inline-size:none}
+  .js-ok .s4-name{inset-block-start:calc(var(--vh)*51);max-inline-size:100%}
+  .js-ok .s4-facts{inset-block-start:calc(var(--vh)*61);max-inline-size:34ch}
+  .js-ok .s4-cred{inset-block-end:calc(var(--vh)*7)}
+  .js-ok .s5-nums{inset-inline-end:var(--pad);inset-inline-start:var(--pad);inset-block-start:calc(var(--vh)*26)}
+  .js-ok .s5-row{margin-block-end:calc(var(--vh)*3.6)}
+  .js-ok .s6-q{inset-block-start:calc(var(--vh)*24);font-size:clamp(21px,6.2vw,30px);max-inline-size:20ch}
+  .js-ok .s6-attr{inset-block-start:calc(var(--vh)*60)}
+  /* اللقطة الأخيرة تملأ الكادر: الصورة تتمدد، والمعلومات تحتها، والسطر يغلق الإطار */
+  .js-ok .door{grid-template-rows:minmax(0,1fr) auto auto;align-content:stretch;padding:calc(var(--vh)*8) var(--pad) calc(var(--vh)*3);gap:calc(var(--vh)*2.2)}
+  .js-ok .door-img{aspect-ratio:auto;block-size:100%;min-block-size:calc(var(--vh)*30)}
+  .js-ok .door-note{position:static;margin:calc(var(--vh)*1.6) 0 0;font-size:10.5px}
+  .js-ok .s1-top{inset-block-start:calc(var(--vh)*12)}
+  .js-ok .s2-lines{inset-block-start:calc(var(--vh)*26)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .js-ok #stage{position:static;block-size:auto}
+  .js-ok .shot{position:relative;opacity:1;visibility:visible;padding:calc(var(--vh)*8) var(--pad)}
+  .js-ok #spacer{display:none}
+}
+
+</style>
 </head>
 <body>
 
@@ -32,7 +266,7 @@
         <p class="s1-meta"><span data-today>السبت إلى الخميس، 6 ص – 9 م · الجمعة إجازة</span></p>
       </div>
       <figure class="s1-band">
-        <img src="img/s1-band.webp" width="2000" height="840" alt="قوس داخل عيادة ديرما زون، بكرسي مخملي وورد، من صور العيادة على موقعها." fetchpriority="high">
+        <img src="img/s1-band.webp" width="1000" height="550" alt="قوس داخل عيادة ديرما زون، بكرسي مخملي وورد، من صور العيادة على موقعها." fetchpriority="high">
       </figure>
     </div>
   </section>
@@ -115,7 +349,7 @@
     <div class="frame">
       <div class="door">
         <figure class="door-img">
-          <img src="img/s7-desk.webp" width="2000" height="1250" alt="استقبال عيادة ديرما زون: الكاونتر واللوجو وشهادات الفريق على الحيطة." loading="lazy">
+          <img src="img/s7-desk.webp" width="1200" height="750" alt="استقبال عيادة ديرما زون: الكاونتر واللوجو وشهادات الفريق على الحيطة." loading="lazy">
         </figure>
         <div class="door-info">
           <h2 class="door-title">ديرما زون · المعادي</h2>
@@ -133,9 +367,9 @@
 
 <div id="spacer" aria-hidden="true"></div>
 
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="page.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="page.js"></script>
 </body>
 </html>
