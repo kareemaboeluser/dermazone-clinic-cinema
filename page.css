@@ -137,9 +137,10 @@ img{display:block;max-width:100%}
   .js-ok .s5-row{margin-block-end:calc(var(--vh)*3.6)}
   .js-ok .s6-q{inset-block-start:calc(var(--vh)*24);font-size:clamp(21px,6.2vw,30px);max-inline-size:20ch}
   .js-ok .s6-attr{inset-block-start:calc(var(--vh)*60)}
-  .js-ok .door{padding-block-start:calc(var(--vh)*8);align-content:start;gap:calc(var(--vh)*2.6)}
-  .js-ok .door-img{aspect-ratio:5/3}
-  .js-ok .door-note{inset-block-end:calc(var(--vh)*2.6);font-size:10.5px}
+  /* اللقطة الأخيرة تملأ الكادر: الصورة تتمدد، والمعلومات تحتها، والسطر يغلق الإطار */
+  .js-ok .door{grid-template-rows:minmax(0,1fr) auto auto;align-content:stretch;padding:calc(var(--vh)*8) var(--pad) calc(var(--vh)*3);gap:calc(var(--vh)*2.2)}
+  .js-ok .door-img{aspect-ratio:auto;block-size:100%;min-block-size:calc(var(--vh)*30)}
+  .js-ok .door-note{position:static;margin:calc(var(--vh)*1.6) 0 0;font-size:10.5px}
   .js-ok .s1-top{inset-block-start:calc(var(--vh)*12)}
   .js-ok .s2-lines{inset-block-start:calc(var(--vh)*26)}
 }
