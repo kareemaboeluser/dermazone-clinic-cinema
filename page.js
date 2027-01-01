@@ -92,6 +92,11 @@
   var CAM = { scale: 0.03, depth: 0.14 };
   var CAMLOG = [];
   var NOLAYER = { 1: ['.s1-band'] };   /* بتدير yPercent بنفسها */
+  /* كومة نص واحد ما تتفتحش طبقات: لو سطور العنوان أخدت معدلات مختلفة،
+     المسافة بين السطر واللي تحته بتقفل وده انهيار تايبوغرافي */
+  var NOSTACK = { 1: ['.s1-top'] };
+  /* لقطة مفيهاش غير كتلة نص واحدة: العمق بييجي من زووم جوه الصورة */
+  var ZOOM = { 1: ['.s1-band img', 0.02] };
 
   function camLayers(n) {
     var frame = S[n].querySelector('.frame'), skip = NOLAYER[n] || [], direct = [];
@@ -102,6 +107,10 @@
       direct.push(el);
     });
     if (direct.length >= 3 || !direct.length) return direct;
+    var nos = NOSTACK[n] || [];
+    for (var j = 0; j < direct.length; j++) {
+      for (var m2 = 0; m2 < nos.length; m2++) if (direct[j].matches(nos[m2])) return direct;
+    }
     /* أقل من ثلاث كتل ظاهرة: بنفتح أكبر مجموعة مستوى واحد، عشان اللقطة
        ما تفضلش لوحة واحدة */
     var big = direct.slice().sort(function (a, b) {
@@ -146,6 +155,11 @@
         used.push({ rate: +f.toFixed(2), px: +(halfPx * 2).toFixed(1) });
       }
     }
+    var zoom = ZOOM[n];
+    if (zoom && layers < 2 && frame.querySelector(zoom[0])) {
+      tl.fromTo(frame.querySelector(zoom[0]), { scale: 1 + zoom[1] },
+        { scale: 1, duration: len, ease: 'none' }, b.from);
+    }
     tl.fromTo(frame, { scale: 1 }, { scale: 1 + CAM.scale, duration: len, ease: 'none' }, b.from);
 
     var fastestPx = used.length ? used[used.length - 1].px : 0;
@@ -155,6 +169,7 @@
       rates: used.map(function (u) { return u.rate; }),
       fastestPx: fastestPx, slowestPx: slowestPx,
       adjacentPxPerFrame: +((used.length > 1 ? (fastestPx - used[used.length - 2].px) / frames : 0)).toFixed(3),
+      zoom: (zoom && layers < 2) ? zoom[1] : 0,
       scaleDelta: CAM.scale,
       scalePxPerFrame: +((CAM.scale * 100) / frames).toFixed(3),
       minPxPerFrame: +((slowestPx / frames)).toFixed(3)
