@@ -230,7 +230,7 @@
   to(196, 16, s3Block, { opacity: 1, y: 0 });
 
   /* --- 4 · الدكتور · 240–460vh · DS · 5 أحداث --- */
-  seam(3, 4, 240, { ms: 600, mode: 'dissolve', travel: 0.26, tail: 0.5 });
+  seam(3, 4, 240, { ms: 600, mode: 'dissolve', travel: 0.46, tail: 0.5 });
   BOUNDS.push({ shot: 4, from: 240, to: 460, cut: 'ds' });
   ev(4, 'تلاشٍ 600ms والأرض تنقلب للدافئ', 240);
   to(240, 43, s4Card, { opacity: 1 });
