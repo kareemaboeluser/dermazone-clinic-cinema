@@ -76,6 +76,74 @@
   }
   function at(at, targets, vars) { return tl.set(targets, vars, at); }
 
+  /* ---------- الانتقالات: التداخل والسرعة والحمل والتخفيف ---------- */
+  var PACE = 1.4;
+  var SEAMS = [];
+  var SHOTB = { 1:[0,100], 2:[100,180], 3:[180,240], 4:[240,460], 5:[460,530], 6:[530,575], 7:[575,675] };
+
+  function seam(a, b, atV, o) {
+    o = o || {};
+    var ms = o.ms || 440;
+    var w = ms / 1000 / PACE * 100;
+    var tail = o.tail !== undefined ? o.tail : 0.5;
+    var A = S[a], B = S[b];
+    var ws = Math.max(SHOTB[a][0] + 0.2, atV - w * (1 - tail));
+    var we = Math.min(SHOTB[b][1] - 0.2, atV + w * tail);
+    w = we - ws;
+    var travel = (o.travel !== undefined ? o.travel : 0.14) * window.innerHeight;
+    var fa = A.querySelector('.frame'), fb = B.querySelector('.frame');
+    var stream = o.ease === 'stream';
+    var mode = o.mode || 'through';
+    var mech = ['overlap', 'velocity'];
+    var carried = 0;
+
+    if (mode === 'mc') {
+      /* قطع تطابق: التبديل فوري كما يطلب الستوري بورد، لكن الكادرين يتحركان
+         بالسرعة نفسها، فالقطع يقع داخل حركة لا بين سكونين */
+      tl.set(B, { autoAlpha: 1 }, atV);
+      tl.set(A, { autoAlpha: 0 }, atV);
+    } else if (mode === 'dissolve') {
+      gsap.set(B, { opacity: 0 });
+      tl.set(B, { visibility: 'visible' }, ws);
+      tl.to(B, { opacity: 1, duration: w * 0.62, ease: 'power2.inOut' }, ws);
+      tl.to(A, { opacity: 0, duration: w * 0.62, ease: 'power2.inOut' }, ws + w * 0.38);
+    } else {
+      gsap.set(B, { opacity: 0 });
+      tl.set(B, { visibility: 'visible' }, ws);
+      tl.to(A, { opacity: 0, duration: w * 0.85, ease: 'power2.in' }, ws);
+      tl.to(B, { opacity: 1, duration: w * 0.85, ease: 'power2.out' }, ws + w * 0.15);
+    }
+    tl.set(A, { autoAlpha: 0 }, we + 0.01);
+
+    if (fa) { gsap.set(fa, { y: 0 }); tl.to(fa, { y: -travel, duration: w, ease: stream ? 'none' : 'power2.out' }, ws); }
+    if (fb) { gsap.set(fb, { y: travel }); tl.to(fb, { y: 0, duration: w, ease: stream ? 'none' : 'power2.in' }, ws); }
+    if (!stream) mech.push('easing');
+
+    if (o.carry) {
+      var src = A.querySelector(o.carry);
+      if (src) {
+        var clone = src.cloneNode(true);
+        Array.prototype.forEach.call(clone.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+        clone.removeAttribute('id');
+        clone.style.cssText += ';position:fixed;margin:0;inset:auto;z-index:40;pointer-events:none;';
+        document.body.appendChild(clone);
+        gsap.set(clone, { autoAlpha: 0 });
+        var cfade = o.carryFade !== undefined ? o.carryFade : 0.4;
+        tl.call(function () {
+          var r = src.getBoundingClientRect();
+          gsap.set(clone, { top: r.top, left: r.left, width: r.width, height: r.height, autoAlpha: 1 });
+          gsap.set(src, { autoAlpha: 0 });
+        }, null, ws);
+        tl.to(clone, { y: -travel * 0.5, duration: w, ease: stream ? 'none' : 'power2.out' }, ws);
+        tl.to(clone, { autoAlpha: 0, duration: w * cfade, ease: 'power1.in' }, we - w * cfade);
+        carried = 1; mech.push('carry');
+      }
+    }
+    SEAMS.push({ between: a + '→' + b, at: atV, mode: mode, ms: Math.round(w * PACE * 10),
+      travelPx: Math.round(travel), ease: stream ? 'stream' : 'soft', carried: carried,
+      mechanisms: mech, winStart: +ws.toFixed(2), winEnd: +we.toFixed(2) });
+  }
+
   /* ---------- الحالة الابتدائية ---------- */
   gsap.set([S[2], S[3], S[4], S[5], S[6], S[7]], { autoAlpha: 0 });
   gsap.set(S[1], { autoAlpha: 1 });
@@ -140,8 +208,7 @@
   to(40, 60, s1Band, { y: -40, scale: 1.06 });
 
   /* --- 2 · اللي بتحسّه · 100–180vh · HC · 4 أحداث --- */
-  at(100.8, S[1], { autoAlpha: 0 });
-  at(100, S[2], { autoAlpha: 1 });
+  seam(1, 2, 100, { ms: 440, mode: 'through', travel: 0.45, tail: 0.7 });
   BOUNDS.push({ shot: 2, from: 100, to: 180, cut: 'hc' });
   var s2At = [104, 120, 136, 152];
   for (var i = 0; i < s2Lines.length; i++) {
@@ -163,7 +230,7 @@
   to(196, 16, s3Block, { opacity: 1, y: 0 });
 
   /* --- 4 · الدكتور · 240–460vh · DS · 5 أحداث --- */
-  at(240, S[4], { autoAlpha: 1 });
+  seam(3, 4, 240, { ms: 600, mode: 'dissolve', travel: 0.26, tail: 0.5 });
   BOUNDS.push({ shot: 4, from: 240, to: 460, cut: 'ds' });
   ev(4, 'تلاشٍ 600ms والأرض تنقلب للدافئ', 240);
   to(240, 43, s4Card, { opacity: 1 });
@@ -178,8 +245,7 @@
   to(416, 14, s4Cred, { opacity: 1, y: 0 });
 
   /* --- 5 · الأرقام · 460–530vh · MC · 4 أحداث --- */
-  at(460.8, S[4], { autoAlpha: 0 });
-  at(460, S[5], { autoAlpha: 1 });
+  seam(4, 5, 460, { ms: 360, mode: 'mc', travel: 0.30, ease: 'stream' });
   at(283.5, S[3], { autoAlpha: 0 });
   BOUNDS.push({ shot: 5, from: 460, to: 530, cut: 'mc' });
   ev(5, 'الرقم يحل مكان الاسم (MC)', 460);
@@ -192,8 +258,7 @@
   to(492, 10, s5Src, { opacity: 1 });
 
   /* --- 6 · الكلام اللي بعدها · 530–575vh · HC · حدثان --- */
-  at(530.8, S[5], { autoAlpha: 0 });
-  at(530, S[6], { autoAlpha: 1 });
+  seam(5, 6, 530, { ms: 440, mode: 'through', travel: 0.50, tail: 0.6 });
   BOUNDS.push({ shot: 6, from: 530, to: 575, cut: 'hc' });
   ev(6, 'الجملة كاملة في كادر فارغ', 530);
   to(530, 6, s6Q, { opacity: 1 });
@@ -201,8 +266,7 @@
   to(557, 6, s6Attr, { opacity: 1 });
 
   /* --- 7 · الباب · 575–675vh · بلا قطع · حدثان --- */
-  at(575.8, S[6], { autoAlpha: 0 });
-  at(575, S[7], { autoAlpha: 1 });
+  seam(6, 7, 575, { ms: 560, mode: 'through', travel: 0.40, tail: 0.55, carry: '.s6-q' });
   BOUNDS.push({ shot: 7, from: 575, to: 675, cut: 'none' });
   ev(7, 'الكتلة كاملة، لا مراحل', 575);
   ev(7, 'الحركة تنطفئ لسكون في 400ms', 646.4);
