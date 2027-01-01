@@ -115,8 +115,11 @@
     }
     tl.set(A, { autoAlpha: 0 }, we + 0.01);
 
-    if (fa) { gsap.set(fa, { y: 0 }); tl.to(fa, { y: -travel, duration: w, ease: stream ? 'none' : 'power2.out' }, ws); }
-    if (fb) { gsap.set(fb, { y: travel }); tl.to(fb, { y: 0, duration: w, ease: stream ? 'none' : 'power2.in' }, ws); }
+    var ts = Math.max(SHOTB[a][0] + 0.2, atV - w * 0.5);
+    var te = Math.min(SHOTB[b][1] - 0.2, atV + w * 0.5);
+    var tw = te - ts;
+    if (fa) { gsap.set(fa, { y: 0 }); tl.to(fa, { y: -travel, duration: tw, ease: stream ? 'none' : 'power2.out' }, ts); }
+    if (fb) { gsap.set(fb, { y: travel }); tl.to(fb, { y: 0, duration: tw, ease: stream ? 'none' : 'power2.in' }, ts); }
     if (!stream) mech.push('easing');
 
     if (o.carry) {
