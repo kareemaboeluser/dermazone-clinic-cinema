@@ -81,6 +81,86 @@
   var SEAMS = [];
   var SHOTB = { 1:[0,100], 2:[100,180], 3:[180,240], 4:[240,460], 5:[460,530], 6:[530,575], 7:[575,675] };
 
+  /* ---------- الكاميرا: كل لقطة كاميرا، لا لوحة ----------
+     ثلاث آليات، كلها فوق اللي موجود، ولا واحدة منها بتغيّر طول لقطة
+     ولا عدد أحداث ولا كثافة:
+       عمق    — كتل اللقطة بتتحرك بمعدلات مختلفة، من 0.02 لـ0.69، خط مستقيم
+       كاميرا — الكادر نفسه بيكبر 3% على طول اللقطة
+       الطبقات بتستقر في موضعها المرسوم مع نهاية اللقطة، فمافيش كتلة تصطدم
+       بالبانر الثابت، والتكوين اللي رسمه الستوري بورد بيبقى مضبوط عند الحد. */
+  var DEPTH = [0.02, 0.35, 0.69];
+  var CAM = { scale: 0.03, depth: 0.14 };
+  var CAMLOG = [];
+  var NOLAYER = { 1: ['.s1-band'] };   /* بتدير yPercent بنفسها */
+
+  function camLayers(n) {
+    var frame = S[n].querySelector('.frame'), skip = NOLAYER[n] || [], direct = [];
+    Array.prototype.forEach.call(frame.children, function (el) {
+      for (var i = 0; i < skip.length; i++) if (el.matches(skip[i])) return;
+      var r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return;
+      direct.push(el);
+    });
+    if (direct.length >= 3 || !direct.length) return direct;
+    /* أقل من ثلاث كتل ظاهرة: بنفتح أكبر مجموعة مستوى واحد، عشان اللقطة
+       ما تفضلش لوحة واحدة */
+    var big = direct.slice().sort(function (a, b) {
+      var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return rb.width * rb.height - ra.width * ra.height;
+    })[0];
+    var kids = Array.prototype.filter.call(big.children, function (c) {
+      var r = c.getBoundingClientRect();
+      return r.width >= 8 && r.height >= 8;
+    });
+    if (kids.length < 2) return direct;
+    var out = [];
+    direct.forEach(function (el) { if (el !== big) out.push(el); });
+    return out.concat(kids);
+  }
+
+  function camera(n) {
+    var b = null;
+    BOUNDS.forEach(function (x) { if (x.shot === n) b = x; });
+    if (!b) return;
+    var len = b.to - b.from, frame = S[n].querySelector('.frame');
+    if (!frame || len <= 0) return;
+    var frames = Math.max(1, Math.round(len * PACE / 100 * 60));
+    var measured = camLayers(n).map(function (el) {
+      var r = el.getBoundingClientRect();
+      return { el: el, area: Math.max(1, r.width * r.height), h: Math.max(1, r.height) };
+    }).sort(function (a, c) { return c.area - a.area; });
+
+    var layers = Math.min(measured.length, DEPTH.length), used = [];
+    if (layers >= 2) {
+      var fastest = DEPTH[DEPTH.length - 1], slowest = DEPTH[0];
+      var dfMax = (fastest - slowest) / (layers - 1);
+      var budget = CAM.depth * window.innerHeight;
+      var cap = 0.5 * frames * fastest / dfMax;
+      var T = layers >= 3 ? Math.min(budget, cap) : budget;
+      for (var k = 0; k < layers; k++) {
+        var f = slowest + dfMax * k;
+        var halfPx = (f / fastest) * T / 2;
+        var m = measured[k];
+        var pct = halfPx / m.h * 100;
+        tl.fromTo(m.el, { yPercent: +pct.toFixed(3) }, { yPercent: 0, duration: len, ease: 'none' }, b.from);
+        used.push({ rate: +f.toFixed(2), px: +(halfPx * 2).toFixed(1) });
+      }
+    }
+    tl.fromTo(frame, { scale: 1 }, { scale: 1 + CAM.scale, duration: len, ease: 'none' }, b.from);
+
+    var fastestPx = used.length ? used[used.length - 1].px : 0;
+    var slowestPx = used.length ? used[0].px : 0;
+    CAMLOG.push({
+      shot: n, len: len, frames: frames, layers: used.length,
+      rates: used.map(function (u) { return u.rate; }),
+      fastestPx: fastestPx, slowestPx: slowestPx,
+      adjacentPxPerFrame: +((used.length > 1 ? (fastestPx - used[used.length - 2].px) / frames : 0)).toFixed(3),
+      scaleDelta: CAM.scale,
+      scalePxPerFrame: +((CAM.scale * 100) / frames).toFixed(3),
+      minPxPerFrame: +((slowestPx / frames)).toFixed(3)
+    });
+  }
+
   function seam(a, b, atV, o) {
     o = o || {};
     var ms = o.ms || 440;
@@ -281,6 +361,8 @@
   /* ---------- لينيس ---------- */
   var lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
+  [1, 2, 3, 4, 5, 6, 7].forEach(camera);
+
   gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
   gsap.ticker.lagSmoothing(0);
 
@@ -381,6 +463,7 @@
       docVh: +(document.documentElement.scrollHeight / h * 100).toFixed(2),
       totalEvents: EVENTS.length,
       totalTweens: TW,
+      camera: CAMLOG,
       shots: shots,
       geometry: {
         bandPctOfFrame: +(band.height / h * 100).toFixed(2),
