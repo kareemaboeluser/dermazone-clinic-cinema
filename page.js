@@ -249,6 +249,33 @@
   });
 
   /* ---------- القياس كما بُني ---------- */
+  /* الكتل الظاهرة داخل اللقطة: نصوص وصور، مدموجة ومرتّبة، بمواضعها من حد الكادر */
+  function blocksOf(layer) {
+    if (!layer) return [];
+    var fr = layer.getBoundingClientRect(), vis = [];
+    Array.prototype.forEach.call(layer.querySelectorAll('*'), function (el) {
+      var cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || parseFloat(cs.opacity) < 0.06) return;
+      var hasText = false;
+      for (var n = el.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3 && n.textContent.replace(/\s/g, '').length > 1) { hasText = true; break; }
+      }
+      var isMedia = el.tagName === 'IMG' || el.tagName === 'FIGURE' || el.tagName === 'PICTURE';
+      if (!hasText && !isMedia) return;
+      var b = el.getBoundingClientRect();
+      if (b.height < 4 || b.width < 4) return;
+      vis.push({ top: Math.round(b.top - fr.top), bot: Math.round(b.bottom - fr.top) });
+    });
+    vis.sort(function (a, b) { return a.top - b.top; });
+    var out = [];
+    vis.forEach(function (v) {
+      var last = out[out.length - 1];
+      if (last && v.top <= last.bot + 2) last.bot = Math.max(last.bot, v.bot);
+      else out.push({ top: v.top, bot: v.bot });
+    });
+    return out;
+  }
+
   function measure() {
     var h = window.innerHeight;
     var scrollPx = document.documentElement.scrollHeight - h;
@@ -258,8 +285,17 @@
     var shots = BOUNDS.map(function (b) {
       var from = b.from * k, to = b.to * k, len = to - from;
       var evs = EVENTS.filter(function (e) { return e.shot === b.shot; });
+      /* الفائض: من آخر كتلة ظاهرة إلى آخر الكادر، وأكبر فراغ بين كتلتين */
+      var layer = S[b.shot], blocks = blocksOf(layer), slack = null, gap = 0;
+      if (layer && blocks.length) {
+        var lh = layer.getBoundingClientRect().height;
+        slack = Math.round(lh - blocks[blocks.length - 1].bot);
+        for (var bi = 1; bi < blocks.length; bi++) gap = Math.max(gap, blocks[bi].top - blocks[bi - 1].bot);
+        gap = Math.round(gap);
+      }
       return {
         shot: b.shot, cut: b.cut,
+        slackPx: slack, gapPx: gap,
         from: +from.toFixed(2), to: +to.toFixed(2), len: +len.toFixed(2),
         felt: +(len * PACE / 100).toFixed(2),
         events: evs.length,
