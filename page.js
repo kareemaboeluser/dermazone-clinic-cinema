@@ -1,0 +1,300 @@
+/* ديرما زون · إيقاع السينما — GSAP 3 + ScrollTrigger + Lenis
+   675vh من التمرير · 9.5 ثانية محسوسة · 7 لقطات · 24 حدثًا */
+(function () {
+  'use strict';
+
+  var PACE = 1.4;      /* ثانية لكل 100vh — نفس معامل بطاقة المرجع */
+  var TOTAL = 675;     /* طول التمرير المخطط بالـ vh */
+  var root = document.documentElement;
+
+  /* ---------- vh حقيقي بالبكسل (شريط عنوان الموبايل يغيّر 100vh) ---------- */
+  function setVH() {
+    root.style.setProperty('--vh', (window.innerHeight / 100) + 'px');
+  }
+  setVH();
+
+  /* ---------- مواعيد النهارده من الجدول المنشور، محسوبة بتوقيت القاهرة ---------- */
+  (function today() {
+    var els = document.querySelectorAll('[data-today]');
+    if (!els.length) return;
+    var sched = 'السبت إلى الخميس 6 ص – 9 م';
+    var line = sched;
+    try {
+      var p = {};
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      var h = parseInt(p.hour, 10) % 24;
+      var mins = h * 60 + parseInt(p.minute, 10);
+      var status;
+      if (p.weekday === 'Fri') status = 'مقفول النهارده، الجمعة إجازة';
+      else if (mins >= 360 && mins < 1260) status = 'مفتوح دلوقتي لحد 9 م';
+      else if (mins < 360) status = 'مقفول دلوقتي، بيفتح 6 ص';
+      else status = 'مقفول دلوقتي، بيفتح بكره 6 ص';
+      line = status + ' · ' + sched;
+    } catch (e) { /* لو المتصفح مايعرفش التوقيت، يفضل الجدول المنشور */ }
+    for (var i = 0; i < els.length; i++) els[i].textContent = line;
+  })();
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !window.gsap || !window.ScrollTrigger || !window.Lenis) return;
+
+  root.classList.add('js-ok');
+  setVH();
+
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+
+  var q = function (s) { return document.querySelector(s); };
+  var S = {
+    1: q('#s1'), 2: q('#s2'), 3: q('#s3'), 4: q('#s4'), 5: q('#s5'), 6: q('#s6'), 7: q('#s7')
+  };
+
+  /* ---------- سجل القياس: كل حدث وموضعه بالـ vh ---------- */
+  var EVENTS = [];   /* {shot,label,at} */
+  var BOUNDS = [];   /* {shot,from,to,cut} */
+  var TW = 0;        /* عدد الحركات الفعلية */
+
+  var tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: '#spacer',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: true,
+      invalidateOnRefresh: true
+    }
+  });
+
+  function ev(shot, label, at, secs) { EVENTS.push({ shot: shot, label: label, at: at, secs: secs || null }); }
+  function to(at, dur, targets, vars) {
+    TW++;
+    return tl.to(targets, Object.assign({}, vars, { duration: dur }), at);
+  }
+  function cut(at, dur, targets, vars) {   /* حركة انتقال، لا تُحسب حدثًا داخل اللقطة */
+    return tl.to(targets, Object.assign({}, vars, { duration: dur }), at);
+  }
+  function at(at, targets, vars) { return tl.set(targets, vars, at); }
+
+  /* ---------- الحالة الابتدائية ---------- */
+  gsap.set([S[2], S[3], S[4], S[5], S[6], S[7]], { autoAlpha: 0 });
+  gsap.set(S[1], { autoAlpha: 1 });
+
+  /* اللقطة 1 */
+  var s1Top = q('.s1-top'), s1Band = q('.s1-band'), l1 = q('.s1-h .l1'), l2 = q('.s1-h .l2');
+  gsap.set(s1Top, { opacity: 0 });
+  gsap.set([l1, l2], { yPercent: 110 });
+  gsap.set(s1Band, { yPercent: 100 });
+
+  /* اللقطة 2 */
+  var s2Lines = gsap.utils.toArray('.s2-lines li');
+  gsap.set(s2Lines, { y: 40, opacity: 0.4 });
+
+  /* اللقطة 3 */
+  var spine = q('.spine'), s3Name = q('.s3-name'), s3Block = q('.s3-block');
+  gsap.set(spine, { scaleY: 0 });
+  gsap.set(s3Name, { y: function () { return window.innerHeight * 0.55; } });
+  gsap.set(s3Block, { opacity: 0, y: function () { return window.innerHeight * 0.04; } });
+
+  /* اللقطة 4 */
+  var s4Card = q('.s4-card'), s4Portrait = q('.s4-portrait img'), s4Name = q('.s4-name'),
+      s4Facts = q('.s4-facts'), s4Cred = q('.s4-cred');
+  gsap.set(s4Card, { opacity: 0 });
+  gsap.set(s4Portrait, { scale: 1.04 });
+  gsap.set(s4Name, { opacity: 0, y: 14 });
+  gsap.set(s4Facts, { opacity: 0, y: 18 });
+  gsap.set(s4Cred, { opacity: 0, y: 14 });
+
+  /* اللقطة 5 */
+  var r1 = q('.s5-row.r1'), r2 = q('.s5-row.r2'), r3 = q('.s5-row.r3'),
+      s5Src = q('.s5-src');
+  gsap.set([r1.querySelector('.s5-v'), r1.querySelector('.s5-l')], { opacity: 0, y: 12 });
+  gsap.set([r2.querySelector('.s5-shut'), r3.querySelector('.s5-shut')], { scaleX: 1 });
+  gsap.set(r1.querySelector('.s5-shut'), { scaleX: 0 });
+  gsap.set(s5Src, { opacity: 0 });
+
+  /* اللقطة 6 */
+  var s6Q = q('.s6-q'), s6Attr = q('.s6-attr');
+  gsap.set(s6Q, { opacity: 0 });
+  gsap.set(s6Attr, { opacity: 0 });
+
+  /* اللقطة 7 */
+  var door = q('.door');
+  gsap.set(door, { y: 6 });
+
+  /* ================= بناء الشريط الزمني ================= */
+
+  /* --- 1 · الواجهة · 0–100vh · بلا قطع · 4 أحداث --- */
+  BOUNDS.push({ shot: 1, from: 0, to: 100, cut: 'none' });
+  ev(1, 'انطفاء الكادر 240ms', 0, 0.24);
+  ev(1, 'السطر الأول يصعد من القناع', 34, 0.48);
+  ev(1, 'السطر الثاني +80ms', 39.7, 0.56);
+  ev(1, 'الباند يصعد لـ32%', 40, 0.70);
+  /* الافتتاح بالزمن عند التحميل: عند 0vh الصفحة لازم تكون مفتوحة، لا سوداء */
+  var intro = gsap.timeline({ delay: 0.2 });
+  intro.to(s1Top, { opacity: 1, duration: 0.24, ease: 'none' }, 0)
+    .to(l1, { yPercent: 0, duration: 0.34, ease: 'power2.out' }, 0.48)
+    .to(l2, { yPercent: 0, duration: 0.34, ease: 'power2.out' }, 0.56)
+    .to(s1Band, { yPercent: 0, duration: 0.7, ease: 'power2.out' }, 0.70);
+  /* ومع التمرير: يصعد 40px أخرى ويكبر 6% */
+  to(40, 60, s1Band, { y: -40, scale: 1.06 });
+
+  /* --- 2 · اللي بتحسّه · 100–180vh · HC · 4 أحداث --- */
+  at(100.8, S[1], { autoAlpha: 0 });
+  at(100, S[2], { autoAlpha: 1 });
+  BOUNDS.push({ shot: 2, from: 100, to: 180, cut: 'hc' });
+  var s2At = [104, 120, 136, 152];
+  for (var i = 0; i < s2Lines.length; i++) {
+    ev(2, 'سطر ' + (i + 1), s2At[i]);
+    to(s2At[i], 14, s2Lines[i], { y: 0, opacity: 1 });
+  }
+  /* CA: كتلة اللقطة 2 تصعد وتخرج من أعلى، وأول سطر في اللقطة 3 يدخل من أسفل بنفس السرعة والاتجاه */
+  cut(166, 14, [q('.s2-lines'), q('.s2-kicker')], { y: function () { return -window.innerHeight * 0.55; } });
+
+  /* --- 3 · بنسميه · 180–240vh · CA · 3 أحداث --- */
+  at(160, S[3], { autoAlpha: 1 });
+  BOUNDS.push({ shot: 3, from: 180, to: 240, cut: 'ca' });
+  ev(3, 'أول سطر يدخل من أسفل (CA)', 180);
+  to(166, 14, s3Name, { y: 0 });
+  at(180.8, S[2], { autoAlpha: 0 });
+  ev(3, 'الخط الرأسي 1px ينمو', 180);
+  to(180, 60, spine, { scaleY: 1 });
+  ev(3, 'الكتلة: التسمية والسبب والخطوة', 196);
+  to(196, 16, s3Block, { opacity: 1, y: 0 });
+
+  /* --- 4 · الدكتور · 240–460vh · DS · 5 أحداث --- */
+  at(240, S[4], { autoAlpha: 1 });
+  BOUNDS.push({ shot: 4, from: 240, to: 460, cut: 'ds' });
+  ev(4, 'تلاشٍ 600ms والأرض تنقلب للدافئ', 240);
+  to(240, 43, s4Card, { opacity: 1 });
+  cut(240, 43, S[3], { opacity: 0 });
+  ev(4, 'البورتريه 1.04 ← 1.0', 240);
+  to(240, 220, s4Portrait, { scale: 1.0 });
+  ev(4, 'الاسم عند 30%', 306);
+  to(306, 14, s4Name, { opacity: 1, y: 0 });
+  ev(4, 'كتلة الحقائق عند 55%', 361);
+  to(361, 14, s4Facts, { opacity: 1, y: 0 });
+  ev(4, 'الشهادات عند 80%', 416);
+  to(416, 14, s4Cred, { opacity: 1, y: 0 });
+
+  /* --- 5 · الأرقام · 460–530vh · MC · 4 أحداث --- */
+  at(460.8, S[4], { autoAlpha: 0 });
+  at(460, S[5], { autoAlpha: 1 });
+  at(283.5, S[3], { autoAlpha: 0 });
+  BOUNDS.push({ shot: 5, from: 460, to: 530, cut: 'mc' });
+  ev(5, 'الرقم يحل مكان الاسم (MC)', 460);
+  to(460, 14, [r1.querySelector('.s5-v'), r1.querySelector('.s5-l')], { opacity: 1, y: 0 });
+  ev(5, 'الرقم الثاني، قناع', 468);
+  to(468, 8, r2.querySelector('.s5-shut'), { scaleX: 0 });
+  ev(5, 'الرقم الثالث، قناع', 476);
+  to(476, 8, r3.querySelector('.s5-shut'), { scaleX: 0 });
+  ev(5, 'سطر المصدر', 492);
+  to(492, 10, s5Src, { opacity: 1 });
+
+  /* --- 6 · الكلام اللي بعدها · 530–575vh · HC · حدثان --- */
+  at(530.8, S[5], { autoAlpha: 0 });
+  at(530, S[6], { autoAlpha: 1 });
+  BOUNDS.push({ shot: 6, from: 530, to: 575, cut: 'hc' });
+  ev(6, 'الجملة كاملة في كادر فارغ', 530);
+  to(530, 6, s6Q, { opacity: 1 });
+  ev(6, 'الاسم والتاريخ عند 60%', 557);
+  to(557, 6, s6Attr, { opacity: 1 });
+
+  /* --- 7 · الباب · 575–675vh · بلا قطع · حدثان --- */
+  at(575.8, S[6], { autoAlpha: 0 });
+  at(575, S[7], { autoAlpha: 1 });
+  BOUNDS.push({ shot: 7, from: 575, to: 675, cut: 'none' });
+  ev(7, 'الكتلة كاملة، لا مراحل', 575);
+  ev(7, 'الحركة تنطفئ لسكون في 400ms', 646.4);
+  to(646.4, 28.6, door, { y: 0 });
+
+  /* تثبيت طول الشريط الزمني على 675 وحدة = 675vh */
+  if (tl.duration() < TOTAL) { tl.to({}, { duration: 0.001 }, TOTAL); }
+
+  /* ---------- لينيس ---------- */
+  var lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+  gsap.ticker.lagSmoothing(0);
+
+  /* روابط التخطي والأسفل: تنقل التمرير، لأن الكادر ثابت */
+  document.querySelectorAll('[data-goto]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      jump(parseFloat(a.getAttribute('data-goto')) + 2);
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) { var f = t.querySelector('a,button'); if (f) f.focus({ preventScroll: true }); }
+    });
+  });
+  /* لو التركيز بالكيبورد وصل لزر في اللقطة 7، التمرير يمشي معاه */
+  document.querySelectorAll('.door a').forEach(function (a) {
+    a.addEventListener('focus', function () {
+      var cur = currentVh();
+      if (cur < 570 || cur > 680) jump(577);
+    });
+  });
+
+  function currentVh() { return window.scrollY / window.innerHeight * 100; }
+  function jump(vh) {
+    var y = vh / 100 * window.innerHeight;
+    if (lenis && lenis.scrollTo) lenis.scrollTo(y, { immediate: true });
+    else window.scrollTo(0, y);
+    ScrollTrigger.update();
+  }
+
+  window.addEventListener('resize', function () {
+    setVH();
+    clearTimeout(window.__rz);
+    window.__rz = setTimeout(function () { ScrollTrigger.refresh(); }, 150);
+  });
+
+  /* ---------- القياس كما بُني ---------- */
+  function measure() {
+    var h = window.innerHeight;
+    var scrollPx = document.documentElement.scrollHeight - h;
+    var scrollVh = scrollPx / h * 100;
+    var dur = tl.duration();
+    var k = scrollVh / dur;                       /* vh لكل وحدة في الشريط */
+    var shots = BOUNDS.map(function (b) {
+      var from = b.from * k, to = b.to * k, len = to - from;
+      var evs = EVENTS.filter(function (e) { return e.shot === b.shot; });
+      return {
+        shot: b.shot, cut: b.cut,
+        from: +from.toFixed(2), to: +to.toFixed(2), len: +len.toFixed(2),
+        felt: +(len * PACE / 100).toFixed(2),
+        events: evs.length,
+        density: +(evs.length / (len / 100)).toFixed(2),
+        eventPositions: evs.map(function (e) { return { label: e.label, at: +(e.at * k).toFixed(2) }; })
+      };
+    });
+    var band = document.querySelector('.s1-band').getBoundingClientRect();
+    var port = document.querySelector('.s4-portrait img').getBoundingClientRect();
+    var nameEl = document.querySelector('.s4-name');
+    return {
+      viewport: { w: window.innerWidth, h: h },
+      scrollVh: +scrollVh.toFixed(2),
+      timelineDuration: +dur.toFixed(2),
+      mapK: +k.toFixed(4),
+      docVh: +(document.documentElement.scrollHeight / h * 100).toFixed(2),
+      totalEvents: EVENTS.length,
+      totalTweens: TW,
+      shots: shots,
+      geometry: {
+        bandPctOfFrame: +(band.height / h * 100).toFixed(2),
+        portraitAspect: +(port.width / port.height).toFixed(3),
+        nameFontPx: parseFloat(getComputedStyle(nameEl).fontSize),
+        nameTopPct: +((nameEl.getBoundingClientRect().top) / h * 100).toFixed(2)
+      }
+    };
+  }
+
+  window.__cinema = {
+    measure: measure,
+    jump: jump,
+    plan: { pace: PACE, total: TOTAL },
+    events: EVENTS,
+    bounds: BOUNDS,
+    timeline: tl,
+    lenis: lenis
+  };
+})();
